@@ -572,7 +572,7 @@ export function* launchApplication(action) {
     }
 
     let filteredAllTags = [];
-    let searchParams = new URL(decodeURI(document.location)).searchParams;
+    let searchParams = new URL(window.pgvUrl()).searchParams;
     let file = searchParams.get("file")
       ? searchParams.get("file").split(",")
       : [];
@@ -629,7 +629,7 @@ export function* launchApplication(action) {
     } catch (error) {
       domains = [[+defaultChromosome.startPlace, +defaultChromosome.endPlace]];
     }
-    let url = new URL(decodeURI(document.location));
+    let url = new URL(window.pgvUrl());
     url.searchParams.set("location", domainsToLocation(chromoBins, domains));
 
     url.searchParams.set("file", selectedFiles.map((d) => d.file).join(","));

@@ -230,7 +230,7 @@ export default function appReducer(state = initState, action) {
         genesPlot && genesPlot.visible ? state.genesPinned : false;
       let phylogenyPinnedState =
         phylogenyPlot && phylogenyPlot.visible ? state.phylogenyPinned : false;
-      let url = new URL(decodeURI(document.location));
+      let url = new URL(window.pgvUrl());
       url.searchParams.set("genes", genesPlot && genesPlot.visible ? 1 : 0);
       window.history.replaceState(
         unescape(url.toString()),
@@ -247,7 +247,7 @@ export default function appReducer(state = initState, action) {
     case actions.LEGEND_PIN_UPDATED:
       return { ...state, legendPinned: action.legendPinned };
     case actions.GENES_PIN_UPDATED:
-      let url1 = new URL(decodeURI(document.location));
+      let url1 = new URL(window.pgvUrl());
       url1.searchParams.set("genesPinned", action.genesPinned ? 1 : 0);
       let newState = {};
       if (action.genesPinned) {
@@ -404,7 +404,7 @@ export default function appReducer(state = initState, action) {
       if (doms.length > 1) {
         doms = doms.filter((d) => d[1] - d[0] > 10);
       }
-      let url0 = new URL(decodeURI(document.location));
+      let url0 = new URL(window.pgvUrl());
       url0.searchParams.set(
         "location",
         domainsToLocation(state.chromoBins, doms)
