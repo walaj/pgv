@@ -255,6 +255,60 @@ class LegendMultiBrush extends Component {
 
     // exit the brushes
     brushSelection.exit().remove();
+
+    // a small "x" at the top right corner of each window removes it
+    // (never the last one); same effect as selecting it and pressing Delete
+    let visible = this.fragments.filter((d) => d.selection).length;
+    d3.select(this.container)
+      .select(".brushes")
+      .selectAll(".brush")
+      .each(function (fragment) {
+        let show = fragment.selection && visible > 1;
+        let close = d3
+          .select(this)
+          .selectAll(".brush-close")
+          .data(show ? [fragment] : [], (d) => d.id);
+        let entered = close
+          .enter()
+          .append("g")
+          .attr("class", "brush-close")
+          .style("cursor", "pointer")
+          .style("pointer-events", "all")
+          .on("mousedown touchstart pointerdown", (event) =>
+            event.stopPropagation()
+          )
+          .on("click", (event, d) => {
+            event.stopPropagation();
+            self.removeFragment(d.id);
+          });
+        entered.append("title").text("Remove this window");
+        entered
+          .append("circle")
+          .attr("r", 7)
+          .attr("fill", "white")
+          .attr("stroke", "#555");
+        entered
+          .append("path")
+          .attr("d", "M-3,-3L3,3M-3,3L3,-3")
+          .attr("stroke", "#333")
+          .attr("stroke-width", 1.5);
+        close
+          .merge(entered)
+          .raise()
+          .attr("transform", (d) => `translate(${[d.selection[1], 0]})`);
+        close.exit().remove();
+      });
+  };
+
+  removeFragment = (id) => {
+    if (this.fragments.filter((d) => d.selection).length < 2) return;
+    this.fragments = this.fragments.filter((fragment) => fragment.id !== id);
+    let visibleFragments = this.fragments.filter((d) => d.selection);
+    this.activeId =
+      visibleFragments.length > 0
+        ? visibleFragments[visibleFragments.length - 1].id
+        : null;
+    this.update();
   };
 
   componentDidMount() {
