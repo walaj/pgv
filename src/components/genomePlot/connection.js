@@ -46,10 +46,11 @@ class Connection {
       .curve(d3.curveBasis)
       .x((d) => d[0])
       .y((d) => d[1]);
-    this.color = connectionsStyleMap[con.type].color;
+    // an exporter may give a connection its own colour, width and dash (e.g. junctions rescued at a loose end)
+    this.color = con.color || connectionsStyleMap[con.type].color;
     this.fill = "none";
-    this.strokeWidth = connectionsStyleMap[con.type].strokeWidth;
-    this.dash = connectionsStyleMap[con.type].dash;
+    this.strokeWidth = con.strokeWidth || connectionsStyleMap[con.type].strokeWidth;
+    this.dash = con.dash || connectionsStyleMap[con.type].dash;
     this.opacity = connectionsStyleMap[con.type].opacity;
     this.errors = [];
   }
